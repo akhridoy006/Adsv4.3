@@ -1,661 +1,347 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>CyberEarn — WebApp Mock</title>
-  <style>
-    :root{
-      --bg:#0f1724; --card:#0b1220aa; --glass:#ffffff11; --accent:#7c5cff;
-      --glass-border: rgba(255,255,255,0.08);
-      --muted: #b8c0d6;
-      font-family: "Inter", "Segoe UI", Roboto, sans-serif;
-    }
-    html,body{height:100%;margin:0;background:
-      radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.10), transparent),
-      linear-gradient(180deg,#071028 0%, #081226 100%);
-      color:white;-webkit-font-smoothing:antialiased;}
-
-    .app{
-      max-width:980px;margin:18px auto;padding:18px;border-radius:16px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
-      min-height: calc(100vh - 36px);
-      display:flex;flex-direction:column;
-    }
-
-    header{display:flex;align-items:center;justify-content:space-between;padding:12px 8px;}
-    .title{display:flex;align-items:center;gap:12px}
-    .logo{
-      width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#3ab0ff);
-      display:grid;place-items:center;font-weight:700;font-size:18px;
-      box-shadow: 0 4px 18px rgba(124,92,255,0.14);
-    }
-
-    main{flex:1;display:flex;gap:18px;padding:8px 4px;}
-    nav{width:96px;background:transparent;display:flex;flex-direction:column;gap:10px;padding:8px;border-radius:12px;}
-    nav button{background:transparent;border:none;color:var(--muted);padding:10px;border-radius:10px;cursor:pointer;}
-    nav button.active{background:linear-gradient(90deg, rgba(124,92,255,0.14), rgba(58,176,255,0.06));color:white;}
-    .content{flex:1;padding:8px 18px;overflow:auto;}
-
-    .card{
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border:1px solid var(--glass-border); padding:16px;border-radius:14px;
-      backdrop-filter: blur(8px); margin-bottom:14px;
-    }
-
-    .balance-row{display:flex;gap:16px;align-items:center;justify-content:space-between;}
-    .user-info{display:flex;gap:12px;align-items:center;}
-    .avatar{width:64px;height:64px;border-radius:14px;background:#11161f;display:grid;place-items:center;font-size:20px;}
-
-    .btn{
-      display:inline-block;padding:10px 14px;border-radius:10px;border:0;background:var(--accent);cursor:pointer;
-      box-shadow:0 6px 18px rgba(124,92,255,0.12); color:white;font-weight:600;
-    }
-    .btn.ghost{background:transparent;border:1px solid var(--glass-border;color:var(--muted));}
-    .small{padding:6px 10px;font-size:14px;border-radius:8px;}
-    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
-
-    .ref-list{display:flex;gap:10px;flex-wrap:wrap;}
-    .ref-item{width:120px;padding:8px;border-radius:10px;background:rgba(255,255,255,0.02);text-align:center;}
-    .task{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;border:1px dashed rgba(255,255,255,0.03);margin-bottom:8px;}
-
-    footer{height:72px;display:flex;align-items:center;justify-content:center;gap:12px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.02);}
-
-    input,select{padding:10px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:white;outline:none;width:100%;}
-    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
-    .muted{color:var(--muted);font-size:13px}
-    pre.config{background:#071226;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);overflow:auto;font-size:13px}
-    .history-list{max-height:260px;overflow:auto}
-    .status-pending{color:orange}
-    .status-success{color:lightgreen}
-    .danger{color:#ff7b7b}
-    .top-config{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-    @media(max-width:820px){nav{display:flex;flex-direction:row;width:auto;overflow:auto;padding:6px} main{flex-direction:column} .avatar{width:56px;height:56px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberEarn WebApp</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+  :root{
+    --bg:#0f1724; --card:#0b1220aa; --glass:#ffffff11; --accent:#7c5cff;
+    --glass-border: rgba(255,255,255,0.08); --muted: #b8c0d6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+  body{background:radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.10), transparent),linear-gradient(180deg,#071028 0%, #081226 100%);color:white;min-height:100vh;display:flex;justify-content:center;}
+  .app{width:100%;max-width:960px;padding:16px;display:flex;flex-direction:column;}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .logo{width:50px;height:50px;background:linear-gradient(135deg,var(--accent),#3ab0ff);border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:20px;}
+  .header-title{display:flex;flex-direction:column;margin-left:12px;}
+  .header-title span:first-child{font-weight:700;font-size:18px;}
+  .header-title span:last-child{color:var(--muted);font-size:12px;}
+  main{display:flex;gap:12px;}
+  nav{width:80px;display:flex;flex-direction:column;gap:8px;}
+  nav button{border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:10px;padding:8px;font-size:18px;}
+  nav button.active{background:linear-gradient(90deg, rgba(124,92,255,0.14), rgba(58,176,255,0.06));color:white;}
+  .content{flex:1;display:flex;flex-direction:column;gap:16px;overflow:auto;}
+  .card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:16px;backdrop-filter: blur(8px);}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .btn{background:var(--accent);border:none;color:white;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600;}
+  .btn.ghost{background:transparent;border:1px solid var(--glass-border);color:var(--muted);}
+  .small{padding:6px 10px;font-size:14px;border-radius:8px;}
+  .avatar{width:50px;height:50px;border-radius:12px;background:#11161f;display:grid;place-items:center;font-weight:700;font-size:20px;}
+  input,select{width:100%;padding:10px;border-radius:10px;background:transparent;border:1px solid var(--glass-border);color:white;margin-top:4px;}
+  label{font-size:12px;color:var(--muted);margin-top:8px;display:block;}
+  .ref-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .ref-item{width:100px;text-align:center;background:rgba(255,255,255,0.02);border-radius:10px;padding:8px;}
+  .task{display:flex;justify-content:space-between;align-items:center;border:1px dashed rgba(255,255,255,0.03);padding:8px;border-radius:10px;margin-bottom:8px;}
+  .history-list{max-height:260px;overflow:auto;}
+  .status-pending{color:orange;} .status-success{color:lightgreen;}
+  footer{height:60px;display:flex;justify-content:center;align-items:center;color:var(--muted);}
+  @media(max-width:800px){main{flex-direction:column;} nav{flex-direction:row;width:auto;overflow:auto;padding-bottom:8px;}}
+</style>
 </head>
 <body>
-  <div class="app" id="app">
-    <header>
-      <div class="title">
-        <div class="logo">CE</div>
-        <div>
-          <div style="font-weight:700;font-size:18px">CyberEarn WebApp (Demo)</div>
-          <div class="muted">Telegram WebApp + Reward Bot — Configurable</div>
+<div class="app">
+  <header>
+    <div class="row">
+      <div class="logo">CE</div>
+      <div class="header-title">
+        <span>CyberEarn WebApp</span>
+        <span>Telegram WebApp + Reward Bot</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn small" onclick="openSettings()">⚙ Configure</button>
+      <button class="btn small ghost" onclick="simulateAdmin()">Admin Msg</button>
+    </div>
+  </header>
+  <main>
+    <nav id="nav">
+      <button class="active" data-page="home" onclick="switchPage('home')">🏠<br>Home</button>
+      <button data-page="refer" onclick="switchPage('refer')">👥<br>Refer</button>
+      <button data-page="tasks" onclick="switchPage('tasks')">🎯<br>Tasks</button>
+      <button data-page="support" onclick="switchPage('support')">💬<br>Support</button>
+      <button data-page="account" onclick="switchPage('account')">👤<br>Account</button>
+    </nav>
+    <section class="content">
+      <!-- HOME PAGE -->
+      <div id="page-home" class="page">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center;">
+            <div class="row">
+              <div class="avatar" id="user-avatar">U</div>
+              <div>
+                <div id="user-name">Demo User</div>
+                <div class="muted" id="user-id">@demo_user</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="muted">Balance</div>
+              <div id="user-balance">$0.00</div>
+              <div class="muted">Ads Today: <span id="ads-today">0/20</span></div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button class="btn" onclick="viewAd()">View Ad</button>
+            <button class="btn" onclick="joinMainChannel()">Join Main Channel</button>
+          </div>
         </div>
       </div>
-
-      <div class="top-config card" style="display:flex;align-items:center;gap:12px">
-        <div style="min-width:300px">
-          <div class="muted">CONFIG (Edit below in JS)</div>
-          <div style="font-size:12px" id="cfg-summary">MONETAG: — | BOT: — | FIREBASE: —</div>
+      <!-- REFER PAGE -->
+      <div id="page-refer" class="page" style="display:none;">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;">
+            <div><div style="font-weight:700">Your Referrals</div><div class="muted">Total: <span id="refer-count">0</span></div></div>
+            <div class="muted">Reward: <span id="refer-reward">—</span></div>
+          </div>
+          <label>Referral Link</label>
+          <div class="row">
+            <input id="ref-link" readonly>
+            <button class="btn small" onclick="copyRef()">Copy</button>
+            <button class="btn small" onclick="forwardRef()">Forward</button>
+          </div>
+          <div class="ref-list" id="ref-list"></div>
         </div>
-        <button class="btn small" onclick="openSettings()">⚙ Configure</button>
-        <button class="btn small" onclick="simulateAdmin()">🔔 Simulate Admin Msg</button>
       </div>
-    </header>
-
-    <main>
-      <nav id="nav">
-        <button class="active" data-page="home" onclick="switchPage('home')">🏠<br>Home</button>
-        <button data-page="refer" onclick="switchPage('refer')">👥<br>Refer</button>
-        <button data-page="tasks" onclick="switchPage('tasks')">🎯<br>Tasks</button>
-        <button data-page="support" onclick="switchPage('support')">💬<br>Support</button>
-        <button data-page="account" onclick="switchPage('account')">👤<br>Account</button>
-      </nav>
-
-      <section class="content">
-        <!-- HOME -->
-        <div id="page-home" class="page">
-          <div class="card">
-            <div class="balance-row">
-              <div class="user-info">
-                <div class="avatar" id="user-avatar">U</div>
-                <div>
-                  <div id="user-name" style="font-weight:700">User Name</div>
-                  <div class="muted" id="user-id">@user_123</div>
-                </div>
-              </div>
-              <div style="text-align:right">
-                <div class="muted">Balance</div>
-                <div style="font-size:20px;font-weight:800" id="user-balance">$0.00</div>
-                <div class="muted">Ads Today: <span id="ads-today">0/20</span></div>
-              </div>
-            </div>
-            <div style="margin-top:12px" class="row">
-              <button class="btn" onclick="viewAd()">View Ad</button>
-              <button class="btn" onclick="joinMainChannel()">Join Main Channel</button>
-            </div>
+      <!-- TASKS PAGE -->
+      <div id="page-tasks" class="page" style="display:none;">
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:6px;">Tasks</div>
+          <div class="task">
+            <div>Main Channel Join</div>
+            <button class="btn small" onclick="completeTask('main_channel', cfg.TASK_REWARD_1)">Join</button>
           </div>
-
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div>
-                <div style="font-weight:700">LAST 7 DAYS ACTIVITY</div>
-                <div class="muted">Quick overview</div>
-              </div>
-              <div>
-                <button class="btn small" onclick="downloadReport()">Export</button>
-              </div>
-            </div>
-            <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
-              <div class="card" style="min-width:180px;padding:12px">
-                <div class="muted">Total Balance</div>
-                <div style="font-weight:800;font-size:18px" id="total-balance">$0.00</div>
-              </div>
-              <div class="card" style="min-width:180px;padding:12px">
-                <div class="muted">Total Earned</div>
-                <div style="font-weight:800;font-size:18px" id="total-earned">$0.00</div>
-              </div>
-              <div class="card" style="min-width:180px;padding:12px">
-                <div class="muted">Referrals</div>
-                <div style="font-weight:800;font-size:18px" id="total-ref">0</div>
-              </div>
+          <div class="task">
+            <div>Channel Join #1</div>
+            <button class="btn small" onclick="completeTask('channel1', cfg.TASK_REWARD_1)">Join</button>
+          </div>
+          <div class="task">
+            <div>Channel Join #2</div>
+            <button class="btn small" onclick="completeTask('channel2', cfg.TASK_REWARD_2)">Join</button>
+          </div>
+          <div class="task">
+            <div>YouTube Subscribe</div>
+            <button class="btn small" onclick="completeTask('youtube', cfg.TASK_REWARD_3)">Verify</button>
+          </div>
+        </div>
+      </div>
+      <!-- SUPPORT PAGE -->
+      <div id="page-support" class="page" style="display:none;">
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:6px;">Support</div>
+          <div class="muted">যেকোনো সমস্যায় যোগাযোগ করুন</div>
+          <button class="btn" style="margin-top:12px;" onclick="openSupport()">Open Telegram Chat</button>
+        </div>
+      </div>
+      <!-- ACCOUNT PAGE -->
+      <div id="page-account" class="page" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-weight:700">Account Overview</div>
+            <div class="muted">Withdraw min: <span id="min-withdraw">100</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px;">
+            <div class="card"><div class="muted">Total Earned</div><div id="card-earned">$0.00</div></div>
+            <div class="card"><div class="muted">Total Ads</div><div id="card-ads">0</div></div>
+            <div class="card"><div class="muted">Total Refers</div><div id="card-refers">0</div></div>
+            <div class="card"><div class="muted">Balance</div><div id="card-balance">$0.00</div></div>
+          </div>
+          <div style="margin-top:12px;">
+            <div style="font-weight:700;margin-bottom:4px;">Withdraw</div>
+            <label>Method</label>
+            <select id="withdraw-method"></select>
+            <label>Account Number</label>
+            <input id="withdraw-account" placeholder="Wallet / Number">
+            <label>Amount</label>
+            <input id="withdraw-amount" type="number" min="0">
+            <div class="row" style="margin-top:8px;">
+              <button class="btn" onclick="requestWithdraw()">Request Payout</button>
+              <button class="btn ghost small" onclick="simulate2hr()">Simulate 2-hr Success</button>
             </div>
           </div>
         </div>
-
-        <!-- REFER -->
-        <div id="page-refer" class="page" style="display:none">
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div>
-                <div style="font-weight:700">Your Referrals</div>
-                <div class="muted">Total: <span id="refer-count">0</span></div>
-              </div>
-              <div class="muted">Referral Reward: <span id="refer-reward">—</span></div>
-            </div>
-
-            <div style="margin-top:12px">
-              <label>Referral Link</label>
-              <div style="display:flex;gap:8px">
-                <input id="ref-link" readonly />
-                <button class="btn small" onclick="copyRef()">Copy Link</button>
-                <button class="btn small" onclick="forwardRef()">Forward</button>
-              </div>
-            </div>
-
-            <div style="margin-top:12px">
-              <div class="muted">Referral List</div>
-              <div class="ref-list" id="ref-list">
-                <!-- inserted -->
-              </div>
-            </div>
-          </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px;">Withdraw History</div>
+          <div class="history-list" id="history-list"></div>
         </div>
+      </div>
+    </section>
+  </main>
+  <footer>© CyberEarn Demo</footer>
+</div>
+<script>
+/******************************************
+ CONFIG
+******************************************/
+const cfg={
+  MONETAG_ZONE_ID:"YOUR_MONETAG_ZONE_ID",
+  BOT_TOKEN:"YOUR_TELEGRAM_BOT_TOKEN",
+  BOT_USERNAME:"YOUR_BOT_USERNAME",
+  FIREBASE_API_KEY:"YOUR_FIREBASE_API_KEY",
+  FIREBASE_PROJECT_ID:"YOUR_FIREBASE_PROJECT_ID",
+  WITHDRAW_METHODS:["Bkash","Nagad","Rocket"],
+  MIN_WITHDRAW_AMOUNT:100,
+  MIN_WITHDRAW_REFERRAL:5,
+  REFER_REWARD:5,
+  TASK_REWARD_1:2,
+  TASK_REWARD_2:2,
+  TASK_REWARD_3:3,
+  AD_COOLDOWN_TIME:60,
+  DAILY_AD_LIMIT:20,
+  ENABLE_IP_RESTRICTION:true,
+  ENABLE_TELEGRAM_WEBAPP_REFER:true,
+  SUPPORT_USERNAME:"support_bot_username",
+  ADMIN_TELEGRAM_ID:"ADMIN_TELEGRAM_ID"
+};
+/******************************************
+ APP STATE (demo)
+******************************************/
+const state={
+  user:{id:"user123",username:"@demo_user",name:"Demo User",avatar:"U",balance:0,earned:0,adsWatched:0,refers:0},
+  refs:[],
+  adsToday:0,
+  withdraws:[]
+};
+function init(){
+  populateWithdrawMethods(); buildReferralLink(); updateCards();
+} init();
+function populateWithdrawMethods(){
+  const sel=document.getElementById('withdraw-method'); sel.innerHTML="";
+  cfg.WITHDRAW_METHODS.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;sel.appendChild(o);});
+}
+function buildReferralLink(){document.getElementById('ref-link').value=`https://t.me/${cfg.BOT_USERNAME}?start=ref_${state.user.id}`;}
+function updateCards(){
+  document.getElementById('user-name').innerText=state.user.name;
+  document.getElementById('user-id').innerText=state.user.username;
+  document.getElementById('user-avatar').innerText=state.user.avatar;
+  document.getElementById('user-balance').innerText=`$${state.user.balance.toFixed(2)}`;
+  document.getElementById('ads-today').innerText=`${state.adsToday}/${cfg.DAILY_AD_LIMIT}`;
+  document.getElementById('card-earned').innerText=`$${state.user.earned.toFixed(2)}`;
+  document.getElementById('card-ads').innerText=state.user.adsWatched;
+  document.getElementById('card-refers').innerText=state.user.refers;
+  document.getElementById('card-balance').innerText=`$${state.user.balance.toFixed(2)}`;
+  document.getElementById('refer-count').innerText=state.refs.length;
+  document.getElementById('refer-reward').innerText=`${cfg.REFER_REWARD} credits`;
+  document.getElementById('min-withdraw').innerText=`${cfg.MIN_WITHDRAW_AMOUNT}`;
+}
+/******************************************
+ NAV
+******************************************/
+function switchPage(page){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`#nav button[data-page="${page}"]`).classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById('page-'+page).style.display='block';
+}
+/******************************************
+ ADS
+******************************************/
+let adCooldown=false;
+function viewAd(){
+  if(adCooldown){alert('Please wait for cooldown');return;}
+  if(state.adsToday>=cfg.DAILY_AD_LIMIT){alert('Daily ad limit reached');return;}
+  state.adsToday++; state.user.adsWatched++; state.user.balance+=0.1; state.user.earned+=0.1;
+  updateCards(); adCooldown=true; setTimeout(()=>{adCooldown=false;},cfg.AD_COOLDOWN_TIME*1000);
+  alert('Ad viewed! Reward added.');
+}
+function joinMainChannel(){window.open(`https://t.me/${cfg.BOT_USERNAME}`,'_blank');}
+/******************************************
+ TASKS
+******************************************/
+function completeTask(taskId,reward){
+  if(confirm(`Mark ${taskId} as completed and reward ${reward}?`)){
+    state.user.balance+=reward; state.user.earned+=reward; updateCards(); alert('Task completed');
+  }
+}
+/******************************************
+ REFER
+******************************************/
+function copyRef(){navigator.clipboard.writeText(document.getElementById('ref-link').value).then(()=>alert('Referral copied!'));}
+function forwardRef(){const link=document.getElementById('ref-link').value; navigator.share?navigator.share({title:'Join via my link',text:'Earn',url:link}).catch(()=>alert('Share failed')):prompt('Share this link:',link);}
+function simulateReferralJoin(){
+  const rid='r_'+Math.random().toString(36).slice(2,8);
+  const r={id:rid,username:'@ref_'+rid,avatar:'R',ts:Date.now()};
+  state.refs.push(r);
+  state.user.refers++;
+  state.user.balance += cfg.REFER_REWARD;
+  state.user.earned += cfg.REFER_REWARD;
+  buildReferralLink();
+  updateCards();
+  alert(`Referral joined: ${r.username}`);
+}
+function notifyReferer(username){console.log('Notify referer:',username);}
+/******************************************
+ SUPPORT
+******************************************/
+function openSupport(){window.open(`https://t.me/${cfg.SUPPORT_USERNAME}`,'_blank');}
+function simulateAdmin(){alert('Simulated Admin Message');}
+/******************************************
+ WITHDRAW
+******************************************/
+function requestWithdraw(){
+  const method=document.getElementById('withdraw-method').value;
+  const account=document.getElementById('withdraw-account').value.trim();
+  const amount=parseFloat(document.getElementById('withdraw-amount').value||'0');
+  if(!account){alert('Enter account');return;}
+  if(amount<cfg.MIN_WITHDRAW_AMOUNT){alert(`Minimum amount ${cfg.MIN_WITHDRAW_AMOUNT}`);return;}
+  if(state.user.refers<cfg.MIN_WITHDRAW_REFERRAL){alert(`Need at least ${cfg.MIN_WITHDRAW_REFERRAL} referrals`);return;}
+  if(amount>state.user.balance){alert('Insufficient balance');return;}
+  const wid='w_'+Date.now();
+  const w={id:wid,method,account,amount,status:'Pending',ts:Date.now()};
+  state.withdraws.push(w); state.user.balance-=amount; updateCards(); renderHistory();
+  w.timeoutId=setTimeout(()=>{markWithdrawSuccess(wid)},7200000);
+  notifyAdminWithdraw(w);
+  alert('Withdraw submitted (Pending).');
+}
+function markWithdrawSuccess(wid){
+  const w = state.withdraws.find(x => x.id===wid);
+  if(!w) return;
+  w.status = 'Success';
+  renderHistory();
+}
+function renderHistory(){
+  const list = document.getElementById('history-list');
+  list.innerHTML = '';
+  state.withdraws.forEach(w => {
+    const div = document.createElement('div');
+    div.className = 'row';
+    div.style.justifyContent='space-between';
+    div.style.marginBottom='6px';
+    div.innerHTML= `
+      <div>${w.method} - $${w.amount.toFixed(2)}</div>
+      <div class="${w.status==='Pending'?'status-pending':'status-success'}">${w.status}</div>
+    `;
+    list.appendChild(div);
+  });
+}
 
-        <!-- TASKS -->
-        <div id="page-tasks" class="page" style="display:none">
-          <div class="card">
-            <div style="font-weight:700">Tasks</div>
-            <div class="muted">Complete tasks to earn rewards</div>
+function simulate2hr(){
+  state.withdraws.forEach(w=>{
+    if(w.status==='Pending') markWithdrawSuccess(w.id);
+  });
+  alert('All pending withdraws marked Success (Simulated 2 hours)');
+}
 
-            <div style="margin-top:12px">
-              <div class="task">
-                <div>
-                  <div style="font-weight:700">Main Channel Join</div>
-                  <div class="muted">Join the main Telegram channel</div>
-                </div>
-                <div>
-                  <button class="btn small" onclick="completeTask('main_channel', cfg.TASK_REWARD_1)">Join</button>
-                </div>
-              </div>
+function notifyAdminWithdraw(w){
+  console.log(`New Withdrawal Request:
+Username: ${state.user.username}
+Method: ${w.method}
+Amount: ${w.amount}
+UserID: ${state.user.id}`);
+}
 
-              <div class="task">
-                <div>
-                  <div style="font-weight:700">Channel Join #1</div>
-                  <div class="muted">Telegram channel</div>
-                </div>
-                <div>
-                  <button class="btn small" onclick="completeTask('channel1', cfg.TASK_REWARD_1)">Join & Verify</button>
-                </div>
-              </div>
+// CONFIG SETTINGS popup
+function openSettings(){
+  alert(`Configurable Settings:
+Monetag Zone ID: ${cfg.MONETAG_ZONE_ID}
+Bot Username: ${cfg.BOT_USERNAME}
+Firebase Project: ${cfg.FIREBASE_PROJECT_ID}`);
+}
 
-              <div class="task">
-                <div>
-                  <div style="font-weight:700">Channel Join #2</div>
-                  <div class="muted">Telegram channel</div>
-                </div>
-                <div>
-                  <button class="btn small" onclick="completeTask('channel2', cfg.TASK_REWARD_2)">Join & Verify</button>
-                </div>
-              </div>
-
-              <div class="task">
-                <div>
-                  <div style="font-weight:700">YouTube Subscribe</div>
-                  <div class="muted">Visit & subscribe</div>
-                </div>
-                <div>
-                  <button class="btn small" onclick="completeTask('youtube', cfg.TASK_REWARD_3)">Open & Verify</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SUPPORT -->
-        <div id="page-support" class="page" style="display:none">
-          <div class="card">
-            <div style="font-weight:700">Support</div>
-            <div class="muted">যেকোনো সমস্যায় যোগাযোগ করুন</div>
-            <div style="margin-top:12px" class="row">
-              <button class="btn" onclick="openSupport()">Open Telegram Chat</button>
-              <button class="btn ghost small" onclick="openFAQ()">FAQ</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ACCOUNT -->
-        <div id="page-account" class="page" style="display:none">
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div>
-                <div style="font-weight:700">Account</div>
-                <div class="muted">Overview</div>
-              </div>
-              <div class="muted">Withdraw min: <span id="min-withdraw">—</span></div>
-            </div>
-
-            <div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
-              <div class="card"><div class="muted">Total Earned</div><div id="card-earned" style="font-weight:800">$0.00</div></div>
-              <div class="card"><div class="muted">Total Ads Watched</div><div id="card-ads" style="font-weight:800">0</div></div>
-              <div class="card"><div class="muted">Total Refers</div><div id="card-refers" style="font-weight:800">0</div></div>
-              <div class="card"><div class="muted">Current Balance</div><div id="card-balance" style="font-weight:800">$0.00</div></div>
-            </div>
-
-            <div style="margin-top:12px">
-              <div style="font-weight:700">Withdraw</div>
-              <div class="muted">পছন্দের পদ্ধতি নির্বাচন করে আবেদন করুন</div>
-
-              <div style="margin-top:10px;max-width:520px">
-                <label>Method</label>
-                <select id="withdraw-method"></select>
-
-                <label style="margin-top:8px">Account Number</label>
-                <input id="withdraw-account" placeholder="Account / Number / Wallet" />
-
-                <label style="margin-top:8px">Amount</label>
-                <input id="withdraw-amount" type="number" min="0" />
-
-                <div style="margin-top:8px" class="row">
-                  <button class="btn" onclick="requestWithdraw()">Request Payout</button>
-                  <button class="btn ghost small" onclick="simulate2hr()">Simulate 2-hour Success</button>
-                </div>
-                <div class="muted" style="margin-top:8px">Note: Withdraw auto-updates to success after 2 hours (demo uses setTimeout; page must stay open). Use simulate to fast-forward.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div style="font-weight:700">Withdraw History</div>
-              <div class="muted">পূর্বের সকল রিকোয়েস্ট</div>
-            </div>
-            <div style="margin-top:12px" class="history-list" id="history-list">
-              <!-- history rows -->
-            </div>
-          </div>
-        </div>
-
-      </section>
-    </main>
-
-    <footer>
-      <div class="muted">© CyberEarn — Demo UI</div>
-    </footer>
-  </div>
-
-  <script>
-    /*******************************************
-     * CONFIGURATION — Edit these only
-     *******************************************/
-    const cfg = {
-      MONETAG_ZONE_ID: "YOUR_MONETAG_ZONE_ID",
-      BOT_TOKEN: "YOUR_TELEGRAM_BOT_TOKEN",
-      BOT_USERNAME: "YOUR_BOT_USERNAME",
-      FIREBASE_API_KEY: "YOUR_FIREBASE_API_KEY",
-      FIREBASE_PROJECT_ID: "YOUR_FIREBASE_PROJECT_ID",
-
-      WITHDRAW_METHODS: ["Bkash", "Nagad", "Rocket"],
-      MIN_WITHDRAW_AMOUNT: 100,
-      MIN_WITHDRAW_REFERRAL: 5,
-
-      REFER_REWARD: 5,
-      TASK_REWARD_1: 2,
-      TASK_REWARD_2: 2,
-      TASK_REWARD_3: 3,
-
-      AD_COOLDOWN_TIME: 60, // seconds
-      DAILY_AD_LIMIT: 20,
-
-      ENABLE_IP_RESTRICTION: true,
-      ENABLE_TELEGRAM_WEBAPP_REFER: true,
-      SUPPORT_USERNAME: "support_bot_username", // open t.me/support_bot_username
-      ADMIN_TELEGRAM_ID: "ADMIN_TELEGRAM_ID" // used if you want to notify admin via bot
-    };
-
-    // reflect cfg in UI
-    document.getElementById('cfg-summary').innerText = `MONETAG: ${cfg.MONETAG_ZONE_ID} | BOT: ${cfg.BOT_USERNAME} | FIREBASE: ${cfg.FIREBASE_PROJECT_ID}`;
-    document.getElementById('refer-reward').innerText = `${cfg.REFER_REWARD} credits`;
-    document.getElementById('min-withdraw').innerText = `${cfg.MIN_WITHDRAW_AMOUNT}`;
-
-    /*******************************************
-     * DEMO: Local app state (replace with Firebase in prod)
-     *******************************************/
-    const state = {
-      user: { id: "user_12345", username: "@demo_user", name: "Demo User", avatar: "U", balance: 0, earned: 0, adsWatched: 0, refers: 0 },
-      refs: [], // {id, username, avatar, ts}
-      adsToday: 0,
-      withdraws: [] // {id,method,account,amount,status,ts,timeoutId}
-    };
-
-    // init
-    function init(){
-      renderUser();
-      populateWithdrawMethods();
-      buildReferralLink();
-      renderRefList();
-      renderHistory();
-      updateCards();
-    }
-    init();
-
-    function renderUser(){
-      document.getElementById('user-name').innerText = state.user.name;
-      document.getElementById('user-id').innerText = state.user.username;
-      document.getElementById('user-avatar').innerText = state.user.avatar;
-      document.getElementById('user-balance').innerText = `$${state.user.balance.toFixed(2)}`;
-      document.getElementById('ads-today').innerText = `${state.adsToday}/${cfg.DAILY_AD_LIMIT}`;
-      document.getElementById('total-balance').innerText = `$${state.user.balance.toFixed(2)}`;
-      document.getElementById('total-earned').innerText = `$${state.user.earned.toFixed(2)}`;
-      document.getElementById('total-ref').innerText = state.refs.length;
-    }
-
-    function updateCards(){
-      document.getElementById('card-earned').innerText = `$${state.user.earned.toFixed(2)}`;
-      document.getElementById('card-ads').innerText = state.user.adsWatched;
-      document.getElementById('card-refers').innerText = state.user.refers;
-      document.getElementById('card-balance').innerText = `$${state.user.balance.toFixed(2)}`;
-      document.getElementById('refer-count').innerText = state.refs.length;
-    }
-
-    function populateWithdrawMethods(){
-      const sel = document.getElementById('withdraw-method');
-      sel.innerHTML = "";
-      cfg.WITHDRAW_METHODS.forEach(m=>{
-        const opt = document.createElement('option');opt.value=m;opt.textContent=m;sel.appendChild(opt);
-      });
-    }
-
-    /*******************************************
-     * NAVIGATION
-     *******************************************/
-    function switchPage(page){
-      document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
-      document.querySelector(`#nav button[data-page="${page}"]`).classList.add('active');
-      document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-      document.getElementById('page-'+page).style.display = 'block';
-    }
-
-    /*******************************************
-     * REFER
-     *******************************************/
-    function buildReferralLink(){
-      // Example referral link: t.me/BOT_USERNAME?start=ref_USERID
-      const link = `https://t.me/${cfg.BOT_USERNAME}?start=ref_${state.user.id}`;
-      document.getElementById('ref-link').value = link;
-    }
-
-    function copyRef(){
-      navigator.clipboard.writeText(document.getElementById('ref-link').value).then(()=>{
-        alert('Referral link copied!');
-      });
-    }
-
-    function forwardRef(){
-      const link = document.getElementById('ref-link').value;
-      if(navigator.share){
-        navigator.share({title:'Join via my link',text:'Join and earn',url:link}).catch(()=>{ alert('Share failed');});
-      } else {
-        // fallback: open new compose with link
-        prompt('Share this link with friends:', link);
-      }
-    }
-
-    function renderRefList(){
-      const container = document.getElementById('ref-list');
-      container.innerHTML = '';
-      if(state.refs.length===0){
-        container.innerHTML = '<div class="muted">No referrals yet</div>';
-        return;
-      }
-      state.refs.forEach(r=>{
-        const el = document.createElement('div');el.className='ref-item';
-        el.innerHTML = `<div style="font-size:20px">${r.avatar||'U'}</div><div style="font-weight:700">${r.username}</div><div class="muted" style="font-size:12px">${new Date(r.ts).toLocaleString()}</div>`;
-        container.appendChild(el);
-      });
-    }
-
-    // Simulate someone joined via referral (for demo)
-    function simulateReferral(){
-      const rid = 'r_'+Math.random().toString(36).slice(2,8);
-      const ref = {id:rid, username:'@ref_'+rid, avatar:'R', ts:Date.now()};
-      state.refs.push(ref);
-      state.user.refers += 1;
-      state.user.balance += cfg.REFER_REWARD;
-      state.user.earned += cfg.REFER_REWARD;
-      // notify referer (in real app, send via bot)
-      notifyReferer(ref.username);
-      renderRefList();
-      updateCards();
-      renderUser();
-      alert('Simulated referral joined: ' + ref.username);
-    }
-
-    function notifyReferer(referredUsername){
-      // In real deployment: call Telegram Bot API to sendMessage to referer
-      // Example (server side recommended):
-      // POST https://api.telegram.org/bot<BOT_TOKEN>/sendMessage { chat_id: <REFERER_CHAT_ID>, text: `Your link was used by ${referredUsername}` }
-      console.log('Notify referer (demo):', referredUsername);
-      // For demo, show a small browser notification (if permitted)
-      if(window.Notification && Notification.permission!=='denied'){
-        Notification.requestPermission().then(p=>{
-          if(p==='granted') new Notification('Referral', {body:`${referredUsername} joined using your link`});
-        });
-      }
-    }
-
-    /*******************************************
-     * TASKS
-     *******************************************/
-    function completeTask(taskId, reward){
-      // Verify tasks: in production, verify membership or YouTube subscription via server & APIs
-      // Here we simulate verification
-      if(confirm(`Mark ${taskId} as completed and award ${reward} credits?`)){
-        state.user.balance += reward;
-        state.user.earned += reward;
-        updateCards(); renderUser();
-        alert('Task completed. Reward added.');
-      }
-    }
-
-    /*******************************************
-     * ADS / Monetag (View Ad)
-     *******************************************/
-    let adCooldown = false;
-    function viewAd(){
-      if(adCooldown){ alert('Please wait before viewing another ad (cooldown).'); return; }
-      if(state.adsToday >= cfg.DAILY_AD_LIMIT){ alert('Daily ad limit reached'); return; }
-
-      // Monetag integration placeholder:
-      // In production: embed monetag ad iframe / call monetag SDK with zone id cfg.MONETAG_ZONE_ID
-      // Example: insert iframe with src pointing to monetag zone
-
-      state.adsToday += 1;
-      state.user.adsWatched += 1;
-      state.user.balance += 0.1; // sample ad reward
-      state.user.earned += 0.1;
-      updateCards(); renderUser();
-
-      // set cooldown
-      adCooldown = true;
-      setTimeout(()=>{ adCooldown = false; }, cfg.AD_COOLDOWN_TIME*1000);
-      alert('Ad viewed (demo). Reward added.');
-    }
-
-    function joinMainChannel(){
-      // open channel link
-      window.open(`https://t.me/${cfg.BOT_USERNAME}`, '_blank');
-    }
-
-    /*******************************************
-     * SUPPORT
-     *******************************************/
-    function openSupport(){
-      // open telegram chat
-      window.open(`https://t.me/${cfg.SUPPORT_USERNAME}`, '_blank');
-    }
-    function openFAQ(){ alert('Open FAQ (demo)'); }
-
-    /*******************************************
-     * WITHDRAWALS
-     *******************************************/
-    function requestWithdraw(){
-      const method = document.getElementById('withdraw-method').value;
-      const account = document.getElementById('withdraw-account').value.trim();
-      const amount = parseFloat(document.getElementById('withdraw-amount').value || '0');
-
-      if(!account){ alert('Enter account number'); return; }
-      if(amount < cfg.MIN_WITHDRAW_AMOUNT){ alert(`Minimum withdraw amount is ${cfg.MIN_WITHDRAW_AMOUNT}`); return; }
-      if(state.user.refers < cfg.MIN_WITHDRAW_REFERRAL){ alert(`You need at least ${cfg.MIN_WITHDRAW_REFERRAL} referrals to withdraw`); return; }
-      if(amount > state.user.balance){ alert('Insufficient balance'); return; }
-
-      // Create withdraw request (store in state; in prod push to Firebase)
-      const wid = 'w_'+Date.now();
-      const w = { id: wid, method, account, amount, status: 'Pending', ts: Date.now() };
-      state.withdraws.push(w);
-      state.user.balance -= amount;
-      updateCards(); renderUser(); renderHistory();
-
-      // schedule auto success after 2 hours (7200000ms)
-      // NOTE: Demo uses setTimeout; if page closed, it won't run. In production use server cron or cloud function to update after 2 hours.
-      const timeoutId = setTimeout(()=>{ markWithdrawSuccess(wid); }, 7200000);
-      w.timeoutId = timeoutId;
-
-      // Notify admin via Telegram Bot (server-side recommended)
-      notifyAdminWithdraw(w);
-
-      alert('Withdraw request submitted (Pending). It will auto-update to Success after 2 hours (demo).');
-    }
-
-    function markWithdrawSuccess(wid){
-      const w = state.withdraws.find(x=>x.id===wid);
-      if(!w) return;
-      w.status = 'Success';
-      renderHistory();
-      // In prod: update Firebase & notify user via bot
-    }
-
-    function renderHistory(){
-      const container = document.getElementById('history-list');
-      container.innerHTML = '';
-      if(state.withdraws.length === 0){
-        container.innerHTML = '<div class="muted">No withdraw history</div>';return;
-      }
-      state.withdraws.slice().reverse().forEach(w=>{
-        const el = document.createElement('div');
-        el.className='card';
-        el.style.marginBottom='8px';
-        el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <div style="font-weight:700">${w.method} - ${w.amount}</div>
-            <div class="muted">${new Date(w.ts).toLocaleString()}</div>
-            <div class="${w.status==='Pending'?'status-pending':'status-success'}">${w.status}</div>
-          </div>
-          <div style="text-align:right">
-            <div class="muted">Account</div>
-            <div>${w.account}</div>
-          </div>
-        </div>`;
-        container.appendChild(el);
-      });
-    }
-
-    function simulate2hr(){
-      // Fast-forward: mark all pending as success
-      state.withdraws.forEach(w=>{
-        if(w.status==='Pending'){
-          if(w.timeoutId) clearTimeout(w.timeoutId);
-          w.status='Success';
-        }
-      });
-      renderHistory(); alert('All pending withdraws marked Success (simulate).');
-    }
-
-    /*******************************************
-     * NOTIFICATIONS / ADMIN
-     *******************************************/
-    function notifyAdminWithdraw(w){
-      // In production you should call your server endpoint which:
-      // 1) Writes withdraw info to Firebase (or DB)
-      // 2) Calls Telegram Bot API server-side to notify admin:
-      //    POST https://api.telegram.org/bot<BOT_TOKEN>/sendMessage
-      // with chat_id = ADMIN_TELEGRAM_ID and text formatted as described
-      console.log('Notify admin (demo):', w);
-
-      // Demo: show browser notification if enabled
-      if(window.Notification && Notification.permission!=='denied'){
-        Notification.requestPermission().then(p=>{
-          if(p==='granted') new Notification('New Withdraw', {body:`${state.user.username}: ${w.method} ${w.amount}`});
-        });
-      }
-    }
-
-    function simulateAdmin(){
-      alert('Admin message simulated: New withdrawal received.');
-    }
-
-    /*******************************************
-     * IP RESTRICTION (notes + mock)
-     *******************************************/
-    // NOTE: You cannot reliably get user IP client-side. Implement server-side IP restriction:
-    // - On each login/request, server reads request.ip and maintains a map ip -> count
-    // - If count exceeds threshold, block new accounts / links.
-    // Here we provide a demo stub to call your server API:
-    async function checkIpRestriction(){
-      if(!cfg.ENABLE_IP_RESTRICTION) return true;
-      // Example:
-      // const resp = await fetch('/api/check-ip', {method:'POST', body: JSON.stringify({userId: state.user.id})});
-      // const data = await resp.json(); return data.allowed;
-      return true; // demo always true
-    }
-
-    /*******************************************
-     * SETTINGS DIALOG (simple prompt for demo)
-     *******************************************/
-    function openSettings(){
-      const newBot = prompt('BOT_USERNAME', cfg.BOT_USERNAME || '');
-      if(newBot !== null) { cfg.BOT_USERNAME = newBot.trim(); buildReferralLink(); document.getElementById('cfg-summary').innerText = `MONETAG: ${cfg.MONETAG_ZONE_ID} | BOT: ${cfg.BOT_USERNAME} | FIREBASE: ${cfg.FIREBASE_PROJECT_ID}`; }
-    }
-
-    /*******************************************
-     * UTIL / DEMO helpers
-     *******************************************/
-    function downloadReport(){
-      alert('Export report (demo). In production generate CSV from Firebase.');
-    }
-
-    // Demo: keyboard shortcuts
-    window.addEventListener('keydown', e=>{
-      if(e.key==='r' && e.ctrlKey) simulateReferral();
-    });
-
-    // Expose some functions to global for testing
-    window.simulateReferral = simulateReferral;
-    window.simulate2hr = simulate2hr;
-    window.switchPage = switchPage;
-
-  </script>
+// Initialize demo referral join button for testing (optional)
+document.addEventListener('keydown', e=>{
+  if(e.key==='r') simulateReferralJoin();
+});
+</script>
 </body>
 </html>
